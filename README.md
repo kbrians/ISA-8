@@ -2,7 +2,6 @@
 
 MISA-8 is a 12-bit-instruction, 8-bit-data load/store ISA with 4 registers, 11 instructions, a 5-stage
 pipeline with **no hazard hardware** (software rules: NOPs and one branch delay slot).
-Everything here is my own C++17 code (no simulator framework).
 
 ## Build
 
@@ -63,19 +62,7 @@ Text, one item per line, `#` or `;` starts a comment, blank lines allowed.
 
 Instructions load at addresses 0, 1, 2, ...; memory that is not loaded reads as HALT (0x000).
 
-## Assembler (extra credit)
-
-    ./misa8asm programs/b2_multiply.asm -o programs/b2_multiply.hex
-
-* Labels for code and data (`name:`), `.equ NAME, value`, comments with `;` or `#`.
-* `.data` section: `.org ADDR`, `[label:] .byte v1, v2, ...`; `.text` section for code.
-* Instructions: `HALT`, `ADD rd,rs`, `SHR rd`, `ADDI rd,imm`, `LI rd,imm`, `LD rd,(rs)`, `ST (rd),rs`,
-  `BNZ rd,label`, `BEVN rd,label`, `JAL label`, `JR rs`; pseudo `NOP` = `ADDI r0,0`, and `NOP rX` = `ADDI rX,0`.
-* Errors are reported as `file:line: error: ...` (bad register, immediate outside -32..31, branch out of
-  reach, undefined or duplicate labels, unknown instruction) and no output is written.
-* Prints the static size, e.g. `22 instructions (264 bits)`.
-
-## Hazard rules the programs follow (no hazard hardware, 4821)
+## Hazard rules the programs follow (no hazard hardware)
 
 1. **Data hazards:** a consumer must be at least **3 instructions after** its producer (two independent
    instructions or NOPs between), because the register file writes in the first half of WB and reads
@@ -92,6 +79,19 @@ Instructions load at addresses 0, 1, 2, ...; memory that is not loaded reads as 
 `./tests/random_test.sh` runs new random inputs through all four benchmarks (every B2 input pair, every
 B4 byte, 200 random B1 arrays, 300 random B3 sets) and compares with an independent answer computed in
 bash, in both modes, plus the functional-vs-pipeline comparison.
+
+
+## Assembler (extra credit)
+
+    ./misa8asm programs/b2_multiply.asm -o programs/b2_multiply.hex
+
+* Labels for code and data (`name:`), `.equ NAME, value`, comments with `;` or `#`.
+* `.data` section: `.org ADDR`, `[label:] .byte v1, v2, ...`; `.text` section for code.
+* Instructions: `HALT`, `ADD rd,rs`, `SHR rd`, `ADDI rd,imm`, `LI rd,imm`, `LD rd,(rs)`, `ST (rd),rs`,
+  `BNZ rd,label`, `BEVN rd,label`, `JAL label`, `JR rs`; pseudo `NOP` = `ADDI r0,0`, and `NOP rX` = `ADDI rX,0`.
+* Errors are reported as `file:line: error: ...` (bad register, immediate outside -32..31, branch out of
+  reach, undefined or duplicate labels, unknown instruction) and no output is written.
+* Prints the static size, e.g. `22 instructions (264 bits)`.
 
 ## Layout
 
