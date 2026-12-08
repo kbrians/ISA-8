@@ -95,7 +95,7 @@ bash, in both modes, plus the functional-vs-pipeline comparison.
 
 ## Layout
 
-    src/isa.h            opcodes, decoder, control signals, disassembler (shared)
+    src/isa.h            opcodes, decoder, control signals, disassembler
     src/misa8sim.cpp     simulator (functional + pipeline + trace + self-check)
     src/misa8asm.cpp     assembler
     programs/            b1..b4: .asm and assembled .hex
