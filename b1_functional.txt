@@ -1,0 +1,19 @@
+=== functional mode ===
+Registers:
+  r0 = 0x3D ( 61)
+  r1 = 0x03 (  3)
+  r2 = 0x09 (  9)
+  r3 = 0x00 (  0)  (link)
+Data memory (addresses initialised, read or written):
+  M[0x01] = 0x03 (  3)
+  M[0x02] = 0x0E ( 14)
+  M[0x03] = 0x07 (  7)
+  M[0x04] = 0x00 (  0)
+  M[0x05] = 0x0F ( 15)
+  M[0x06] = 0x09 (  9)
+  M[0x07] = 0x02 (  2)
+  M[0x08] = 0x0B ( 11)
+  M[0x09] = 0x3D ( 61)
+Cycles: 56  (functional mode: ideal, one per instruction)
+Instructions retired: 56
+CPI: 1.000

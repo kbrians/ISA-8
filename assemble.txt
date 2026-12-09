@@ -1,0 +1,4 @@
+programs/b1_array_sum.asm -> programs/b1_array_sum.hex: 14 instructions (168 bits), 8 data bytes
+programs/b2_multiply.asm -> programs/b2_multiply.hex: 22 instructions (264 bits), 2 data bytes
+programs/b3_function_call.asm -> programs/b3_function_call.hex: 39 instructions (468 bits), 4 data bytes
+programs/b4_bit_reverse.asm -> programs/b4_bit_reverse.hex: 19 instructions (228 bits), 1 data bytes

@@ -1,0 +1,26 @@
+=== functional mode ===
+Registers:
+  r0 = 0x1C ( 28)
+  r1 = 0x10 ( 16)
+  r2 = 0x1A ( 26)
+  r3 = 0x00 (  0)  (link)
+Data memory (addresses initialised, read or written):
+  M[0x1A] = 0x1C ( 28)
+Cycles: 9  (functional mode: ideal, one per instruction)
+Instructions retired: 9
+CPI: 1.000
+
+=== pipeline mode ===
+Registers:
+  r0 = 0x1C ( 28)
+  r1 = 0x10 ( 16)
+  r2 = 0x1A ( 26)
+  r3 = 0x00 (  0)  (link)
+Data memory (addresses initialised, read or written):
+  M[0x1A] = 0x1C ( 28)
+Cycles: 13
+Instructions retired: 9
+CPI: 1.444
+
+SELF-CHECK: PASS (registers and data memory identical between functional and pipeline mode)
+Pipeline cost vs functional: 4 extra cycles (pipeline fill + drain)

@@ -1,0 +1,5 @@
+bench static_i static_b  dynamic_i   cycles    CPI
+b1         14      168         56       60  1.071
+b2         22      264         42       46  1.095
+b3         39      468         82       86  1.049
+b4         19      228         78       82  1.051

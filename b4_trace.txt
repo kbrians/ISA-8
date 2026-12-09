@@ -1,0 +1,96 @@
+cyc | IF              | ID              | EX              | MEM             | WB              | notes
+  1 | 00 LI r3,24     | bubble          | bubble          | bubble          | bubble          | 
+  2 | 01 LI r1,0      | 00 LI r3,24     | bubble          | bubble          | bubble          | 
+  3 | 02 LI r2,8      | 01 LI r1,0      | 00 LI r3,24     | bubble          | bubble          | 
+  4 | 03 LD r0,(r3)   | 02 LI r2,8      | 01 LI r1,0      | 00 LI r3,24     | bubble          | 
+  5 | 04 NOP          | 03 LD r0,(r3)   | 02 LI r2,8      | 01 LI r1,0      | 00 LI r3,24     | wb r3=0x18 
+  6 | 05 ADD r1,r1    | 04 NOP          | 03 LD r0,(r3)   | 02 LI r2,8      | 01 LI r1,0      | wb r1=0x00 
+  7 | 06 BEVN r0,+2   | 05 ADD r1,r1    | 04 NOP          | 03 LD r0,(r3)   | 02 LI r2,8      | wb r2=0x08 
+  8 | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 04 NOP          | 03 LD r0,(r3)   | wb r0=0x35 BEVN not taken 
+  9 | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 04 NOP          | wb r3=0x18 
+ 10 | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | wb r1=0x00 
+ 11 | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 
+ 12 | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | wb r0=0x1A 
+ 13 | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | wb r1=0x01 
+ 14 | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | wb r2=0x07 BNZ taken->0x05 (delay slot fetched) 
+ 15 | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | wb r3=0x18 
+ 16 | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | wb r1=0x01 
+ 17 | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | BEVN taken->0x09 (delay slot fetched) 
+ 18 | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | wb r0=0x1A 
+ 19 | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | wb r1=0x02 
+ 20 | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 
+ 21 | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | wb r0=0x0D 
+ 22 | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | wb r2=0x06 BNZ taken->0x05 (delay slot fetched) 
+ 23 | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | wb r3=0x18 
+ 24 | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | wb r1=0x02 
+ 25 | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | BEVN not taken 
+ 26 | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | wb r0=0x0D 
+ 27 | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | wb r1=0x04 
+ 28 | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 
+ 29 | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | wb r0=0x06 
+ 30 | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | wb r1=0x05 
+ 31 | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | wb r2=0x05 BNZ taken->0x05 (delay slot fetched) 
+ 32 | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | wb r3=0x18 
+ 33 | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | wb r1=0x05 
+ 34 | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | BEVN taken->0x09 (delay slot fetched) 
+ 35 | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | wb r0=0x06 
+ 36 | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | wb r1=0x0A 
+ 37 | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 
+ 38 | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | wb r0=0x03 
+ 39 | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | wb r2=0x04 BNZ taken->0x05 (delay slot fetched) 
+ 40 | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | wb r3=0x18 
+ 41 | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | wb r1=0x0A 
+ 42 | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | BEVN not taken 
+ 43 | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | wb r0=0x03 
+ 44 | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | wb r1=0x14 
+ 45 | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 
+ 46 | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | wb r0=0x01 
+ 47 | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | wb r1=0x15 
+ 48 | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | wb r2=0x03 BNZ taken->0x05 (delay slot fetched) 
+ 49 | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | wb r3=0x18 
+ 50 | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | wb r1=0x15 
+ 51 | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | BEVN not taken 
+ 52 | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | wb r0=0x01 
+ 53 | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | wb r1=0x2A 
+ 54 | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | 06 BEVN r0,+2   | 
+ 55 | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | 07 SHR r0       | wb r0=0x00 
+ 56 | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 08 ADDI r1,1    | wb r1=0x2B 
+ 57 | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | wb r2=0x02 BNZ taken->0x05 (delay slot fetched) 
+ 58 | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | wb r3=0x18 
+ 59 | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | wb r1=0x2B 
+ 60 | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | BEVN taken->0x09 (delay slot fetched) 
+ 61 | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | wb r0=0x00 
+ 62 | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | wb r1=0x56 
+ 63 | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 
+ 64 | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | wb r0=0x00 
+ 65 | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | wb r2=0x01 BNZ taken->0x05 (delay slot fetched) 
+ 66 | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | wb r3=0x18 
+ 67 | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | wb r1=0x56 
+ 68 | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | 0C BNZ r2,-8    | BEVN taken->0x09 (delay slot fetched) 
+ 69 | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | 0D NOP          | wb r0=0x00 
+ 70 | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 05 ADD r1,r1    | wb r1=0xAC 
+ 71 | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | 06 BEVN r0,+2   | 
+ 72 | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | 07 SHR r0       | wb r0=0x00 
+ 73 | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | 09 ADDI r2,-1   | wb r2=0x00 BNZ not taken 
+ 74 | 0E LI r3,25     | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | 0A NOP          | wb r3=0x18 
+ 75 | 0F NOP          | 0E LI r3,25     | 0D NOP          | 0C BNZ r2,-8    | 0B NOP          | wb r1=0xAC 
+ 76 | 10 NOP          | 0F NOP          | 0E LI r3,25     | 0D NOP          | 0C BNZ r2,-8    | 
+ 77 | 11 ST (r3),r1   | 10 NOP          | 0F NOP          | 0E LI r3,25     | 0D NOP          | wb r0=0x00 
+ 78 | 12 HALT         | 11 ST (r3),r1   | 10 NOP          | 0F NOP          | 0E LI r3,25     | wb r3=0x19 
+ 79 | (no code)       | 12 HALT         | 11 ST (r3),r1   | 10 NOP          | 0F NOP          | wb r2=0x00 
+ 80 | (no code)       | (no code)       | 12 HALT         | 11 ST (r3),r1   | 10 NOP          | wb r0=0x00 
+ 81 | (no code)       | (no code)       | (no code)       | 12 HALT         | 11 ST (r3),r1   | 
+ 82 | (no code)       | (no code)       | (no code)       | (no code)       | 12 HALT         | HALT retires
+
+=== pipeline mode ===
+Registers:
+  r0 = 0x00 (  0)
+  r1 = 0xAC (172)
+  r2 = 0x00 (  0)
+  r3 = 0x19 ( 25)  (link)
+Data memory (addresses initialised, read or written):
+  M[0x18] = 0x35 ( 53)
+  M[0x19] = 0xAC (172)
+Cycles: 82
+Instructions retired: 78
+CPI: 1.051

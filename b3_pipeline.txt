@@ -1,0 +1,16 @@
+=== pipeline mode ===
+Registers:
+  r0 = 0x2A ( 42)
+  r1 = 0x15 ( 21)
+  r2 = 0x57 ( 87)
+  r3 = 0x12 ( 18)  (link)
+Data memory (addresses initialised, read or written):
+  M[0x10] = 0x06 (  6)
+  M[0x11] = 0x07 (  7)
+  M[0x12] = 0x05 (  5)
+  M[0x13] = 0x09 (  9)
+  M[0x14] = 0x2A ( 42)
+  M[0x15] = 0x57 ( 87)
+Cycles: 86
+Instructions retired: 82
+CPI: 1.049
