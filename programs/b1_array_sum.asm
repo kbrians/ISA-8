@@ -2,7 +2,6 @@
 ; Input : data memory 0x01..0x08          Result: r0 and data memory 0x09
 ; Pointer p counts 8..1 so the loop ends when p reaches 0 (BNZ).
 ; Pipeline-safe: consumers are >= 3 instructions after producers, one delay slot,
-; NOPs use r3 (never written in this program), so the safe-NOP rule holds.
         .data
         .org 1
 array:  .byte 3, 14, 7, 0, 15, 9, 2, 11       ; test data -> sum 61
