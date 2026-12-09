@@ -99,6 +99,4 @@ bash, in both modes, plus the functional-vs-pipeline comparison.
     src/misa8sim.cpp     simulator (functional + pipeline + trace + self-check)
     src/misa8asm.cpp     assembler
     programs/            b1..b4: .asm and assembled .hex
-    examples/            add12_16.asm: a tiny "add 12 + 16" example
     output/              simulator output for every benchmark in both modes, traces, scorecard
-    run_all.sh  tests/   scripts
